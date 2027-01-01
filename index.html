@@ -22,7 +22,6 @@
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--slate);color:var(--cream);font:500 1.2rem/1.5 Archivo,Arial,sans-serif}
 main{flex:1;width:100%;max-width:1180px;margin:auto;padding:40px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-main>div{position:relative}
 h1{font:400 clamp(2.9rem,6.6vw,5.6rem)/.98 "Bowlby One",Impact,sans-serif;text-transform:uppercase;text-shadow:.055em .055em 0 var(--ink)}
 .bumper{display:block;width:100%;max-width:520px;margin:auto;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.3,1.9,.5,1)}
 .bumper svg{display:block;width:100%}
@@ -30,11 +29,12 @@ h1{font:400 clamp(2.9rem,6.6vw,5.6rem)/.98 "Bowlby One",Impact,sans-serif;text-t
 .bumper.hit{transform:scale(.93);transition-duration:.03s}
 .frown,.hit .grin{display:none}
 .hit .frown{display:inline}
-.score{position:absolute;top:100%;left:0;margin-top:30px;padding:8px 16px;background:var(--ink);font:400 1.5rem/1.2 "Bowlby One",Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em}
-.score.off{visibility:hidden}
+.follow{display:inline-block;margin-top:30px;padding:12px 20px;background:var(--cream);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
+.follow:hover{background:var(--red);color:var(--cream)}
+.follow:focus-visible{outline:4px solid var(--cream);outline-offset:8px}
 footer{padding:18px 32px;background:var(--ink);font-size:.95rem}
 .stripes{height:26px;background:repeating-linear-gradient(100deg,var(--red) 0 46px,var(--cream) 46px 92px);border-top:7px solid var(--ink)}
-@media(max-width:760px){main{grid-template-columns:1fr;gap:32px;padding:32px 22px;text-align:center}.bumper{max-width:min(74vw,42vh)}.score{position:static;display:inline-block;margin-top:26px}footer{text-align:center}}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:32px;padding:32px 22px;text-align:center}.bumper{max-width:min(74vw,42vh)}footer{text-align:center}}
 @media(prefers-reduced-motion:reduce){.bumper{transition:none}.bumper.hit{transform:none}}
 </style>
 </head>
@@ -46,18 +46,15 @@ footer{padding:18px 32px;background:var(--ink);font-size:.95rem}
 </button>
 <div>
 <h1>Rude Bumper Games</h1>
-<p class="score off" aria-live="polite">000000</p>
+<a class="follow" href="https://www.instagram.com/rudebumpergames/">Follow us on Instagram</a>
 </div>
 </main>
 <div class="stripes"></div>
 <footer>© 2027 Rude Bumper Games</footer>
 <script>
-const bumper = document.querySelector('.bumper'), board = document.querySelector('.score');
-let score = 0, calm;
+const bumper = document.querySelector('.bumper');
+let calm;
 bumper.addEventListener('click', () => {
-  score += 100;
-  board.classList.remove('off');
-  board.textContent = String(score).padStart(6, '0');
   bumper.classList.add('hit');
   clearTimeout(calm);
   calm = setTimeout(() => bumper.classList.remove('hit'), 220);
